@@ -126,6 +126,83 @@ The following inconsistencies from the original Figma design were fixed during d
 
 ---
 
+## 🚀 Deployment & Troubleshooting
+
+The project is deployed on **Vercel**. During deployment, one build error was encountered and fixed — documented here for future reference.
+
+### ❌ Error: Vercel Build Failed
+
+**Command that failed:** `npm run build`
+
+**Error message:**
+```
+Failed to type check.
+./src/components/layout/Navbar.tsx:35:16
+Type error: Property 'onClick' is missing in type '{ children: string; href: string; className: string; }'
+but required in type '{ href: any; children: any; onClick: any; className: any; }'.
+
+  33 |           {navLinks.map((link) => (
+  34 |             <li key={link.href}>
+> 35 |               <NavLink href={link.href} className="text-sm">
+     |                ^
+  36 |                 {link.label}
+  37 |               </NavLink>
+  38 |             </li>
+```
+
+### 🔍 Root Cause
+
+The custom `NavLink.tsx` component destructured its props without an explicit TypeScript type:
+
+```tsx
+const NavLink = ({ href, children, onClick, className }) => {
+```
+
+Without a type annotation, TypeScript treated every prop — including `onClick` — as **required**. But `NavLink` was used in `Navbar.tsx` in places where `onClick` wasn't passed at all (e.g. desktop nav links that don't need to close a mobile menu):
+
+```tsx
+<NavLink href={link.href} className="text-sm">
+  {link.label}
+</NavLink>
+```
+
+This mismatch between "required" and "not provided" caused the type check to fail — locally `next dev` didn't catch it (dev mode is more lenient), but Vercel's production build (`next build`) runs a strict TypeScript check, so it failed there.
+
+### ✅ Fix
+
+Added a proper `NavLinkProps` interface and marked `onClick` as **optional** using `?`:
+
+```tsx
+interface NavLinkProps {
+  href: string;
+  children: ReactNode;
+  className?: string;
+  onClick?: () => void; // optional now — safe to omit
+}
+
+const NavLink = ({ href, children, onClick, className }: NavLinkProps) => {
+  ...
+};
+```
+
+After this change, `npm run build` completed successfully:
+
+```
+✓ Compiled successfully in 2.8s
+✓ Finished TypeScript in 1444ms
+✓ Collecting page data using 5 workers in 209ms
+✓ Generating static pages using 5 workers (4/4) in 251ms
+✓ Finalizing page optimization in 6ms
+```
+
+The next push to `main` deployed successfully on Vercel.
+
+### 💡 Lesson Learned
+
+> Always give React component props an explicit TypeScript interface, and mark any prop that isn't always passed as optional (`propName?: type`). Relying on implicit typing can pass locally in dev mode but fail during a strict production build — which is exactly where Vercel catches it.
+
+---
+
 ## 📌 To-Do
 
 - [ ] Download all images and place them in `public/images/`

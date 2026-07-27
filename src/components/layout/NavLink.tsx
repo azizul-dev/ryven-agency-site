@@ -2,11 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ReactNode } from "react";
 
-const NavLink = ({ href, children, onClick, className }) => {
+interface NavLinkProps {
+  href: string;
+  children: ReactNode;
+  className?: string;
+  onClick?: () => void;
+}
+
+const NavLink = ({ href, children, onClick, className }: NavLinkProps) => {
   const pathname = usePathname();
 
- 
   const isActive = href === pathname;
 
   return (
