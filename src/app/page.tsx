@@ -3,6 +3,7 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import FeatureStrip from "@/components/sections/FeatureStrip";
 import Hero from "@/components/sections/Hero";
 import LatestDesigns from "@/components/sections/LatestDesigns";
+import LatestPosts from "@/components/sections/LatestPosts";
 import Services from "@/components/sections/Services";
 import Testimonials from "@/components/sections/Testimonials";
   
@@ -19,6 +20,7 @@ export default function Home() {
       <LatestDesigns/>
       <CtaBanner/>
       <Testimonials/>
+      <LatestPosts/>
     </div>
   );
 }
