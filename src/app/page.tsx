@@ -1,8 +1,10 @@
 import AboutAgency from "@/components/sections/AboutAgency";
+import CtaBanner from "@/components/sections/CtaBanner";
 import FeatureStrip from "@/components/sections/FeatureStrip";
 import Hero from "@/components/sections/Hero";
 import LatestDesigns from "@/components/sections/LatestDesigns";
 import Services from "@/components/sections/Services";
+import Testimonials from "@/components/sections/Testimonials";
   
 
  
@@ -15,6 +17,8 @@ export default function Home() {
       <AboutAgency/>
       <Services/>
       <LatestDesigns/>
+      <CtaBanner/>
+      <Testimonials/>
     </div>
   );
 }
