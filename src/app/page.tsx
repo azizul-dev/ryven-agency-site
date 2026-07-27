@@ -1,9 +1,11 @@
+import Hero from "@/components/sections/Hero";
+
  
 
 export default function Home() {
   return (
     <div>
-      <h2>This Home Page</h2>
+      <Hero/>
     </div>
   );
 }
