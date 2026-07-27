@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const NavLink = ({ href, children, onClick, className }) => {
   const pathname = usePathname();
 
-  // 🔥 এখানে চেক করছি এই লিংকটাই এখন যে পেজে আছি সেটা কিনা
+ 
   const isActive = href === pathname;
 
   return (
