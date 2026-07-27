@@ -2,25 +2,32 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 
 const heroImages = [
   {
     src: "/images/hero-bg.png",
     title: "HEADPHONES",
-    desc: "A closer look at how we shaped the identity and packaging for a new line of premium audio products.",
+    label: "About the project",
+    desc: "Mode is an audio range designed to provide optimal performance and comfort for every mode of use. The",
   },
   {
     src: "/images/hero-bg2.png",
     title: "ABOUT US",
+    label: "About the project",
     desc: "Learn who we are and how we build brands that people remember.",
   },
   {
-    src: "/images/hero-bg3.png",
+    src: "/images/hero-bg5.png",
     title: "LET'S BUILD",
+    label: "About the project",
     desc: "Ready to start your next project? Let's create something great together.",
   },
 ];
+
+
+const prevProject = "VISIONAID";
+const nextProject = "DOG CHOW";
 
 export default function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -41,7 +48,10 @@ export default function Hero() {
     }
   }
 
- 
+  function goToSlide(index: number) {
+    setCurrentIndex(index);
+  }
+
   useEffect(() => {
     const timer = setInterval(() => {
       goToNext();
@@ -53,7 +63,8 @@ export default function Hero() {
   const currentImage = heroImages[currentIndex];
 
   return (
-    <section className="relative w-full h-[100dvh] min-h-[600px] md:h-[80vh] md:min-h-[500px] flex items-end overflow-hidden">
+    <section className="relative w-full h-[100dvh] min-h-[600px] flex flex-col overflow-hidden bg-black">
+ 
       <Image
         key={currentImage.src}
         src={currentImage.src}
@@ -63,46 +74,84 @@ export default function Hero() {
         sizes="100vw"
         className="object-cover object-top animate-fade-in"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20" />
+      <div className="absolute inset-0 bg-black/50" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 md:px-10 pb-10 md:pb-16">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs tracking-[0.2em] text-gray-400 uppercase mb-2 md:mb-3">
-              Featured Project
-            </p>
-            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white leading-tight">
-              {currentImage.title}
-            </h1>
-            <p className="text-gray-300 text-sm md:text-base max-w-md mt-3">
-              {currentImage.desc}
-            </p>
-          </div>
-          <div className="flex items-center gap-3 md:gap-4">
-            <span className="text-white text-base md:text-lg font-medium">
+ 
+      <div className="relative z-10 flex-1 flex flex-col justify-center px-5 md:px-16">
+        <div className="flex items-start justify-between gap-6">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-tight">
+            {currentImage.title}
+          </h1>
+
+ 
+          <div className="hidden sm:flex items-baseline gap-1 text-white shrink-0 mt-2">
+            <span className="text-2xl md:text-4xl font-medium">
               0{currentIndex + 1}
             </span>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={goToPrevious}
-                aria-label="Previous"
-                className="w-8 h-8 md:w-9 md:h-9 flex items-center justify-center rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition-colors"
-              >
-                <ArrowLeft size={14} className="md:hidden" />
-                <ArrowLeft size={16} className="hidden md:block" />
-              </button>
-              <button
-                onClick={goToNext}
-                aria-label="Next"
-                className="w-8 h-8 md:w-9 md:h-9 flex items-center justify-center rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition-colors"
-              >
-                <ArrowRight size={14} className="md:hidden" />
-                <ArrowRight size={16} className="hidden md:block" />
-              </button>
-            </div>
-            <span className="w-8 md:w-10 h-[2px] bg-pink-500" />
+            <span className="text-gray-500 text-sm md:text-base">
+              / {heroImages.length}
+            </span>
           </div>
         </div>
+
+        <div className="mt-4 md:mt-6 max-w-md">
+          <p className="text-gray-300 text-sm leading-relaxed">
+            <span className="text-white font-medium uppercase tracking-wide mr-1">
+              {currentImage.label}
+            </span>
+            {currentImage.desc}
+          </p>
+
+          <button className="mt-6 flex items-center gap-3 text-white text-xs tracking-[0.15em] uppercase">
+            <span className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center">
+              <ChevronRight size={16} />
+            </span>
+            Show more
+          </button>
+        </div>
+      </div>
+
+ 
+      <div className="relative z-10 flex items-center justify-between px-5 md:px-16 py-5 border-t border-white/10">
+        <button
+          onClick={goToPrevious}
+          className="flex items-center gap-3 text-white text-sm tracking-[0.1em] uppercase"
+        >
+          <span className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center">
+            <ArrowLeft size={14} />
+          </span>
+          {prevProject}
+        </button>
+
+ 
+        <div className="flex items-center gap-2">
+          {heroImages.map((image, index) => (
+            <button
+              key={image.src}
+              onClick={() => goToSlide(index)}
+              aria-label={`Go to slide ${index + 1}`}
+              className="p-1.5"
+            >
+              {index === currentIndex ? (
+                <span className="w-2.5 h-2.5 rounded-full border border-white flex items-center justify-center">
+                  <span className="w-1 h-1 rounded-full bg-white" />
+                </span>
+              ) : (
+                <span className="w-1.5 h-1.5 rounded-full bg-white/40 block" />
+              )}
+            </button>
+          ))}
+        </div>
+
+        <button
+          onClick={goToNext}
+          className="flex items-center gap-3 text-white text-sm tracking-[0.1em] uppercase"
+        >
+          {nextProject}
+          <span className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center">
+            <ArrowRight size={14} />
+          </span>
+        </button>
       </div>
     </section>
   );
