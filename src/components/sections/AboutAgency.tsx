@@ -33,7 +33,7 @@ export default function AboutAgency() {
             </div>
 
  
-            <div className="relative md:absolute md:left-0 md:top-[180px] w-full md:w-[320px] bg-[#1a1a1a] md:bg-[#1a1a1a]/95 rounded-xl p-6 mt-6 md:mt-0 z-10">
+            <div className="relative md:absolute md:left-40 md:top-[160px] w-full md:w-[320px] bg-[#1a1a1a] md:bg-[#1a1a1a]/95 rounded-xl p-6 mt-6 md:mt-0 z-10">
               <p className="text-gray-300 text-sm md:text-base text-center md:text-left leading-relaxed">
                 We build and activate brands through cultural insight,
                 strategic vision, and the power of emotion across every
