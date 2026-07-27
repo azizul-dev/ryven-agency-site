@@ -2,7 +2,7 @@
 
 # 🎧 Black DSN Agency — Landing Page
 
-ডার্ক-থিম ডিজিটাল এজেন্সি ল্যান্ডিং পেজ, Next.js + TypeScript + Tailwind CSS দিয়ে তৈরি।
+A dark-theme digital agency landing page built with Next.js, TypeScript, and Tailwind CSS.
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -13,21 +13,21 @@
 
 ---
 
-## 📖 প্রজেক্ট সম্পর্কে
+## 📖 About the Project
 
-এটা একটা creative/digital agency-র landing page, Figma ডিজাইন থেকে ডেভেলপ করা হয়েছে। সাইটে রয়েছে auto-sliding hero carousel, responsive navbar (mobile drawer menu সহ), services, portfolio grid, testimonials, এবং blog section।
+This is a creative/digital agency landing page, developed from a Figma design. The site includes an auto-sliding hero carousel, a responsive navbar with a mobile drawer menu, a services section, a portfolio grid, testimonials, and a blog preview section.
 
 ---
 
 ## 🚀 Tech Stack
 
-| টুল | ব্যবহার |
+| Tool | Purpose |
 |---|---|
-| **Next.js (App Router)** | মূল ফ্রেমওয়ার্ক |
-| **TypeScript** | টাইপ-সেফ কোড |
-| **Tailwind CSS** | স্টাইলিং |
-| **Framer Motion** | Hero সেকশনের স্লাইড অ্যানিমেশন |
-| **lucide-react** | আইকন |
+| **Next.js (App Router)** | Core framework |
+| **TypeScript** | Type-safe code |
+| **Tailwind CSS** | Styling |
+| **Framer Motion** | Hero section slide animations |
+| **lucide-react** | Icons |
 
 ---
 
@@ -45,7 +45,7 @@ npm install
 npm run dev
 ```
 
-ব্রাউজারে খুলুন → [http://localhost:3000](http://localhost:3000)
+Open your browser at → [http://localhost:3000](http://localhost:3000)
 
 ---
 
@@ -54,17 +54,17 @@ npm run dev
 ```
 src/
 ├── app/
-│   ├── layout.tsx        # Root layout — Navbar ও Footer সব পেজে থাকবে
-│   ├── page.tsx          # হোমপেজ — সব সেকশন এখানে
+│   ├── layout.tsx        # Root layout — Navbar and Footer appear on every page
+│   ├── page.tsx          # Homepage — all sections live here
 │   └── globals.css
 │
 ├── components/
 │   └── layout/
-│       ├── Navbar.tsx    # Responsive navbar + মোবাইল drawer মেনু
+│       ├── Navbar.tsx    # Responsive navbar + mobile drawer menu
 │       └── Footer.tsx
 │
 ├── data/
-│   └── content.ts        # Services, Testimonials, Blog Posts, Client Logos ডেটা
+│   └── content.ts        # Data for Services, Testimonials, Blog Posts, Client Logos
 │
 └── types/
     └── index.ts
@@ -74,7 +74,7 @@ src/
 
 ## 🖼️ Required Images
 
-সব ছবি `public/images/` এর ভেতরে নিচের কাঠামো অনুযায়ী রাখতে হবে:
+All images should be placed inside `public/images/` following this structure:
 
 ```
 public/images/
@@ -88,14 +88,14 @@ public/images/
 └── logos/           → logo-microsoft.svg, logo-tiktok.svg, ...
 ```
 
-> ছবি ছাড়া প্রজেক্ট রান হবে, broken image দেখাবে শুধু। উপরের ফোল্ডারে ছবি বসালেই ঠিক হয়ে যাবে।
+> The project will still run without these images, it will just show broken image icons. Add the images to the folders above to fix that.
 
 ---
 
 ## 📄 Sections
 
-1. **Hero** — Auto-sliding image carousel (৩টা স্লাইড, ৫ সেকেন্ড পরপর অটো-চেঞ্জ)
-2. **About Agency** — Agency পরিচিতি
+1. **Hero** — Auto-sliding image carousel (3 slides, auto-changes every 5 seconds)
+2. **About Agency** — Agency introduction
 3. **Services** — Digital Products / Web Development / UI-UX Design
 4. **Visual Identity** — Product showcase + feature list
 5. **Latest Designs** — Portfolio grid
@@ -107,7 +107,7 @@ public/images/
 
 ## ✅ Design Fixes (Figma → Development)
 
-Figma ডিজাইনে থাকা কিছু inconsistency ডেভেলপমেন্টের সময় ঠিক করা হয়েছে:
+The following inconsistencies from the original Figma design were fixed during development:
 
 - **Hero:** misaligned pagination fixed, overlapping cursor icon removed, contrast overlay added
 - **Services cards:** inconsistent padding/icon sizes made uniform
@@ -115,23 +115,23 @@ Figma ডিজাইনে থাকা কিছু inconsistency ডেভে
 - **Testimonials:** avatar alignment fixed, pagination dots centered
 - **Latest Posts:** inconsistent image sizes fixed, title overflow resolved with `line-clamp`
 - **Footer:** client logo sizes standardized, copyright text centered
-- **Navbar:** mobile hamburger + slide-in drawer menu added (was missing in original design)
+- **Navbar:** mobile hamburger + slide-in drawer menu added (was missing in the original design)
 
 ---
 
 ## ✍️ Editing Content
 
 - Services, Testimonials, Blog Posts, Client Logos → `src/data/content.ts`
-- Hero slides (text/images) → `src/app/page.tsx` এর `HeroSection` ফাংশনের ভেতরে
+- Hero slides (text/images) → inside the `HeroSection` function in `src/app/page.tsx`
 
 ---
 
 ## 📌 To-Do
 
-- [ ] সব ইমেজ ডাউনলোড করে `public/images/` এ বসানো
-- [ ] অফিসিয়াল client logo যোগ করা
-- [ ] Figma-র সাথে মিলিয়ে ছোটখাটো spacing/color এডজাস্ট করা
-- [ ] Contact / Blog Detail / Portfolio পেজ তৈরি করা
+- [ ] Download all images and place them in `public/images/`
+- [ ] Add official client logos
+- [ ] Compare against Figma and adjust minor spacing/colors
+- [ ] Build Contact / Blog Detail / Portfolio pages
 
 ---
 
